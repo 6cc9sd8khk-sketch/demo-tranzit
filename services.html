@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Услуги — Транзит Логистик</title>
+<meta name="description" content="FTL и сборные грузы, склад 3PL, таможенное оформление, мультимодальные перевозки.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<style>
+.sb{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+.side{position:sticky;top:96px;display:grid;border-top:1px solid var(--ink)}.side a{padding:14px 0;border-bottom:1px solid var(--ln);text-decoration:none;font-weight:500;display:flex;justify-content:space-between}.side a.on{color:var(--or)}
+.sx{scroll-margin-top:96px;border-top:1px solid var(--ink);padding:40px 0 60px}
+.sx h2{font-size:clamp(30px,3.4vw,46px);margin:10px 0 18px}.sx>p{font-size:18px;color:#454A50;max-width:760px}
+.spec{margin-top:30px}.spec .cell b{display:block;font:700 30px 'Roboto Slab'}.spec .cell span{color:var(--mut);font-size:14px}
+.fleet{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.fleet button{padding:10px 16px;border:1.5px solid var(--ln);background:#fff;cursor:pointer;font:500 14px 'IBM Plex Sans'}.fleet button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.truck{background:var(--pap);border:1px solid var(--ln);margin-top:12px;padding:24px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.truck svg{width:100%}.truck dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}.truck dt{color:var(--mut)}.truck dd{margin:0;font-weight:600}
+@media(max-width:960px){.sb{grid-template-columns:1fr}.side{display:none}.truck{grid-template-columns:1fr}}
+</style>
+<div class="ph"><div class="w"><div class="crumbs mono"><a href="index.html">Главная</a> / Услуги</div><h1>Услуги</h1><p>Подбираем схему под груз, а не груз под схему. Один договор и один ответственный логист на все этапы.</p></div></div>
+<div class="w sb" style="padding-top:60px">
+<nav class="side" id="side"><a href="#ftl">FTL <span>01</span></a><a href="#ltl">Сборные грузы <span>02</span></a><a href="#ware">Склад 3PL <span>03</span></a><a href="#cust">Таможня <span>04</span></a><a href="#multi">Мультимодальные <span>05</span></a></nav>
+<div>
+<div class="sx" id="ftl"><span class="mono" style="color:var(--or)">01 / FTL</span><h2>Полная загрузка</h2><p>Выделенная машина под ваш груз, без перегрузок. GPS-трекинг и фотоотчёт с погрузки.</p>
+<div class="fleet" id="fleet"></div><div class="truck" id="truck"></div></div>
+<div class="sx" id="ltl"><span class="mono" style="color:var(--or)">02 / LTL</span><h2>Сборные грузы</h2><p>Платите только за свои паллеты. Консолидация на складе в Белграде, отправки по расписанию.</p>
+<div class="g3 spec"><div class="cell"><b>от 1</b><span>паллеты</span></div><div class="cell"><b>14</b><span>стран назначения</span></div><div class="cell"><b>2×</b><span>отправки в неделю в ЕС</span></div></div></div>
+<div class="sx" id="ware"><span class="mono" style="color:var(--or)">03 / 3PL</span><h2>Склад и фулфилмент</h2><p>12 000 м² в Нови Београде: стеллажное хранение, температурная зона, комплектация заказов для маркетплейсов, WMS с личным кабинетом.</p>
+<div class="g3 spec"><div class="cell"><b>14 000</b><span>паллетомест</span></div><div class="cell"><b>+2…+8 °C</b><span>отдельная зона</span></div><div class="cell"><b>99,9%</b><span>точность комплектации</span></div></div></div>
+<div class="sx" id="cust"><span class="mono" style="color:var(--or)">04 / Брокер</span><h2>Таможенное оформление</h2><p>Свой брокер на терминалах Белград, Батровци и Хоргош. Импорт, экспорт, транзит T1, сертификаты происхождения.</p>
+<div class="g3 spec"><div class="cell"><b>2 ч</b><span>среднее время оформления</span></div><div class="cell"><b>3</b><span>терминала</span></div><div class="cell"><b>€ 70</b><span>декларация от</span></div></div></div>
+<div class="sx" id="multi"><span class="mono" style="color:var(--or)">05 / Мульти</span><h2>Мультимодальные перевозки</h2><p>Море через порт Бар и Салоники, ж/д по коридору X. Дешевле автомобиля на 20–35% для тяжёлых грузов.</p></div>
+</div></div>
+</main>
+<script src="app.js"></script>
+<script>
+const F=[['Тент 13,6 м','82 м³','24 т','33 паллеты',0],['Рефрижератор','86 м³','22 т','33 паллеты, −25…+25 °C',1],['Мега-трейлер','100 м³','24 т','высота 3 м',2],['Фургон 7 т','36 м³','7 т','15 паллет, город',3]];
+function truck(i){const [n,v,t,p]=F[i];const L=i===3?260:430,col=i===1?'#E8E7E1':'#2F3A45';
+ $('truck').innerHTML=`<svg viewBox="0 0 560 200"><line x1="0" y1="180" x2="560" y2="180" stroke="#C9C7BF"/>
+ <rect x="20" y="${i===2?28:44}" width="${L}" height="${i===2?120:104}" fill="${col}" stroke="#16191D" stroke-width="2"/>${i===1?'<rect x="30" y="54" width="40" height="30" fill="#9AA0A6"/>':''}
+ <text x="${20+L/2}" y="110" text-anchor="middle" font-family="Roboto Slab" font-weight="800" font-size="26" fill="${i===1?'#16191D':'#EEEDE8'}">ТРАНЗИТ</text>
+ <path d="M${L+28} 70 h70 l34 40 v50 h-104z" fill="#FF5A1F" stroke="#16191D" stroke-width="2"/><rect x="${L+38}" y="80" width="46" height="30" fill="#16191D"/>
+ ${[60,110,L-40,L-90,L+100].filter((x,j)=>i!==3||j!==1&&j!==3).map(x=>`<circle cx="${x}" cy="164" r="16" fill="#16191D"/><circle cx="${x}" cy="164" r="6" fill="#C9C7BF"/>`).join('')}</svg>
+ <dl><dt>Тип</dt><dd>${n}</dd><dt>Объём</dt><dd>${v}</dd><dt>Грузоподъёмность</dt><dd>${t}</dd><dt>Вместимость</dt><dd>${p}</dd></dl>`}
+$('fleet').innerHTML=F.map((f,i)=>`<button class="${i?'':'on'}" data-i="${i}">${f[0]}</button>`).join('');
+$('fleet').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('fleet').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));truck(+b.dataset.i)};truck(0);
+const sl=[...document.querySelectorAll('#side a')];const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)sl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.sx').forEach(s=>io2.observe(s));reveal();
+</script>
+</body></html>

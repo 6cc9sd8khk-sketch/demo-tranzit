@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О компании — Транзит Логистик</title>
+<meta name="description" content="История, команда, вакансии и контакты Транзит Логистик.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<style>
+.story{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.story div{padding:24px 20px 0 0;border-right:1px solid var(--ln);padding-left:20px}.story div:first-child{padding-left:0}.story b{font:800 36px 'Roboto Slab';color:var(--or);display:block}.story p{font-size:15px;color:#454A50;margin-top:8px}
+.vac{border-top:1px solid var(--ink)}.vac details{border-bottom:1px solid var(--ln)}.vac summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 200px 160px 30px;gap:20px;padding:22px 0;align-items:center}
+.vac summary b{font:700 22px 'Roboto Slab'}.vac summary::after{content:"+";font-size:24px}.vac details[open] summary::after{content:"−"}
+.vac .bd{padding:0 0 26px;max-width:760px;color:#454A50}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--pap);border:1px solid var(--ink);padding:36px}
+.ok{display:none;background:var(--ink);color:#fff;padding:36px}
+@media(max-width:960px){.story{grid-template-columns:1fr 1fr;row-gap:24px}.story div{padding-left:0;border:0}.vac summary{grid-template-columns:1fr 30px}.vac summary span{display:none}.cform{grid-template-columns:1fr;padding:22px}}
+</style>
+<div class="ph"><div class="w"><div class="crumbs mono"><a href="index.html">Главная</a> / О компании</div><h1>Семейная компания, которая выросла до 210 машин</h1><p>Мы начинали с двух тягачей и одного маршрута Белград — Вена. Сегодня у нас 340 сотрудников, но телефон диспетчерской по-прежнему отвечает 24/7.</p></div></div>
+<section><div class="w"><div class="sh"><span class="mono rv">01 / История</span><h2 class="rv">Ключевые точки</h2></div>
+<div class="story rv"><div><b>2009</b><p>Два тягача и рейс Белград — Вена.</p></div><div><b>2013</b><p>Лицензия таможенного брокера.</p></div><div><b>2017</b><p>Склад 6 000 м² в Нови Београде.</p></div><div><b>2021</b><p>100 машин, офис в Салониках.</p></div><div><b>2026</b><p>210 машин, склад 12 000 м², WMS для клиентов.</p></div></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="sh"><span class="mono rv">02 / Вакансии</span><h2 class="rv">Ищем в команду</h2></div>
+<div class="vac rv">
+<details><summary><b>Водитель-международник CE</b><span>Белград</span><span>от € 2 400</span></summary><div class="bd">Рейсы ЕС 2–3 недели, техника не старше 4 лет (Volvo FH, Scania R). Оплата суточных и стоянок, оформление по ТК Сербии.</div></details>
+<details><summary><b>Логист по экспедированию</b><span>Белград / удалённо</span><span>от € 1 600</span></summary><div class="bd">Ведение 10–15 клиентов, планирование рейсов, работа с перевозчиками-партнёрами. Сербский и английский, русский — плюс.</div></details>
+<details><summary><b>Таможенный декларант</b><span>Хоргош</span><span>от € 1 400</span></summary><div class="bd">Оформление импорта/экспорта, работа в системе NCTS. Опыт от 1 года.</div></details>
+<details><summary><b>Кладовщик-комплектовщик</b><span>Нови Београд</span><span>от € 900</span></summary><div class="bd">Сменный график 2/2, бесплатное питание и трансфер от метро.</div></details>
+</div></div></section>
+<section id="contact" style="padding-top:0"><div class="w"><div class="sh"><span class="mono rv">03 / Контакты</span><h2 class="rv">Запросить предложение</h2></div>
+<form class="cform rv" id="f" novalidate><label class="inp"><span>Компания*</span><input required></label><label class="inp"><span>Контактное лицо*</span><input required></label><label class="inp"><span>Телефон*</span><input required type="tel"></label><label class="inp"><span>E-mail</span><input type="email"></label>
+<label class="inp"><span>Маршрут</span><input placeholder="Например: Белград → Мюнхен"></label><label class="inp"><span>Частота</span><select><option>Разовая перевозка</option><option>1–4 в месяц</option><option>5+ в месяц</option></select></label>
+<label class="inp" style="grid-column:1/-1"><span>Описание груза</span><textarea rows="3"></textarea></label><button class="btn" style="justify-self:start">Отправить запрос</button></form>
+<div class="ok" id="ok"><h3 style="font-size:30px">Запрос в работе</h3><p style="margin-top:10px;color:#9AA0A6">Логист перезвонит в течение 30 минут в рабочее время с расчётом ставки.</p></div>
+</div></section>
+</main>
+<script src="app.js"></script>
+<script>form($('f'),$('ok'));reveal();</script>
+</body></html>
