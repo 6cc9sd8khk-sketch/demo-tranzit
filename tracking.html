@@ -4,57 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Отследить груз — Транзит Логистик</title>
-<meta name="description" content="Отслеживание отправления по номеру: статус, местоположение и этапы доставки.">
+<meta name="description" content="Отслеживание отправления по номеру: маршрут на карте, статус и история событий. Обновление каждые 15 минут.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2316191D%22/%3E%3Crect x=%228%22 y=%228%22 width=%2216%22 height=%2216%22 fill=%22%23FF5A1F%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/kit.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
-<style>
-.tf{display:flex;max-width:680px;margin-top:30px}.tf input{flex:1;border:1.5px solid var(--ink);padding:18px;font:500 17px 'IBM Plex Mono';outline:none;min-width:0}
-.ex{margin-top:14px;font-size:14px;color:var(--mut)}.ex button{background:none;border:0;border-bottom:1px dashed;cursor:pointer;font:500 14px 'IBM Plex Mono';color:var(--ink);padding:0;margin:0 6px}
-.res{display:none;grid-template-columns:1fr 1.1fr;border:1px solid var(--ink);margin-top:50px}
-.res .l{padding:32px;background:var(--pap)}.res .r{background:var(--ink);display:flex;align-items:center}
-.st{display:inline-block;background:var(--or);color:#fff;padding:6px 12px;font:500 12px 'IBM Plex Mono';text-transform:uppercase;letter-spacing:.06em}
-.st.done{background:#2E8B57}
-.bar{height:8px;background:var(--ln);margin:20px 0 8px;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--or);transition:width 1s}
-.tl{list-style:none;padding:0;margin:26px 0 0;border-left:2px solid var(--ln)}
-.tl li{padding:0 0 22px 22px;position:relative}.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ln)}
-.tl li.d::before{background:var(--ink);border-color:var(--ink)}.tl li.c::before{background:var(--or);border-color:var(--or);box-shadow:0 0 0 5px rgba(255,90,31,.2)}
-.tl li.f{color:var(--mut)}.tl b{display:block}.tl span{font:500 12px 'IBM Plex Mono';color:var(--mut)}
-.nf{display:none;margin-top:40px;padding:24px;border:1.5px solid var(--or);background:#fff}
-#tr .truck{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.4}}
-@media(max-width:960px){.res{grid-template-columns:1fr}.res .l{padding:22px}}
-</style>
-<div class="ph"><div class="w"><div class="crumbs mono"><a href="index.html">Главная</a> / Отследить груз</div><h1>Где мой груз?</h1><p>Введите номер отправления из договора или SMS. Данные обновляются каждые 15 минут по GPS.</p>
-<form class="tf" id="tf"><input id="tn" placeholder="TR-000000" aria-label="Номер отправления"><button class="btn">Найти</button></form>
-<p class="ex">Демо-номера:<button data-n="TR-204518">TR-204518</button><button data-n="TR-118027">TR-118027</button><button data-n="TR-330904">TR-330904</button></p></div></div>
-<div class="w" style="padding-bottom:90px"><div class="nf" id="nf"><b>Отправление не найдено.</b> Проверьте номер или позвоните в диспетчерскую: +381 11 000 00 00.</div>
-<div class="res" id="res"><div class="l" id="rl"></div><div class="r" id="tr"></div></div></div>
+<body data-page="tracking">
+<div class="pt" id="pt" aria-hidden="true"><div class="pt-in"><p class="pt-k mono" id="ptk">ТРАНЗИТ · БЕЛГРАД</p><p class="pt-t" id="ptt">ТРАНЗИТ</p><div class="pt-r"><i id="ptl"></i><b id="ptd"></b></div></div></div>
+<div class="k-bar"></div><div class="k-grain"></div>
+<main id="top">
+<section class="ph"><div class="w"><p class="crumbs mono hu"><a href="index.html">Главная</a><i>/</i>Отследить груз</p><h1 class="ph-t" id="pht">Где мой груз?</h1><p class="ph-p hu">Введите номер отправления из договора или SMS. Данные обновляются каждые 15 минут по GPS.</p></div></section>
+<section class="w trk-w">
+  <form class="trk big hu" id="tf"><span class="mono">№</span><input id="tn" placeholder="TR-000000" aria-label="Номер отправления" autocomplete="off"><button class="btn" data-mag>Найти <i>→</i></button></form>
+  <p class="ex hu mono">Демо-номера:<button type="button" data-n="TR-204518">TR-204518</button><button type="button" data-n="TR-118027">TR-118027</button><button type="button" data-n="TR-330904">TR-330904</button></p>
+  <div class="nf" id="nf" hidden><b>Отправление не найдено.</b> Проверьте номер или позвоните в диспетчерскую: +381 11 000 00 00.</div>
+  <div class="res" id="res" hidden><div class="res-l" id="rl"></div><div class="res-r" id="tr"></div></div>
+</section>
+
 </main>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/kit.js"></script>
 <script src="app.js"></script>
-<script>const CITY={"Белград":[300,250],"Нови-Сад":[290,205],"Бар":[245,355],"Салоники":[365,410],"Будапешт":[275,130],"Вена":[215,95],"Мюнхен":[135,105],"Милан":[90,190],"Стамбул":[480,380],"София":[375,315],"Загреб":[200,180]};
-function mapSVG(lines,hl){return `<svg viewBox="0 0 560 460" style="width:100%;display:block"><rect width="560" height="460" fill="#16191D"/>
-<g stroke="#262B31">${[...Array(15)].map((_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="460"/><line x1="0" y1="${i*40}" x2="560" y2="${i*40}"/>`).join("")}</g>
-<path d="M60 230 C90 260 150 260 200 300 C230 330 230 380 260 420 L0 460 L0 250Z M380 460 C390 430 420 420 440 430 C470 410 520 420 560 400 V460Z" fill="#1E3544" opacity=".8"/>
-${lines.map(([a,b],i)=>{const [x1,y1]=CITY[a],[x2,y2]=CITY[b];const mx=(x1+x2)/2,my=(y1+y2)/2-30;return `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${hl?"#FF5A1F":"#4A535C"}" stroke-width="${hl?3:1.5}" stroke-dasharray="${hl?"0":"4 4"}" ${hl?`id="rt${i}"`:""}/>`}).join("")}
-${Object.entries(CITY).map(([n,[x,y]])=>`<g><circle cx="${x}" cy="${y}" r="${n==="Белград"?7:4}" fill="${n==="Белград"?"#FF5A1F":"#EEEDE8"}"/><text x="${x+9}" y="${y+4}" fill="#9AA0A6" font-family="IBM Plex Mono" font-size="11">${n}</text></g>`).join("")}</svg>`}
-const DB={'TR-204518':{from:'Белград',to:'Мюнхен',via:['Белград','Загреб','Мюнхен'],cargo:'Сантехника, 18 паллет, 11,4 т',truck:'Тент · BG 000-TR',p:62,ev:[['Груз принят на складе','Белград','07.12, 09:40'],['Выезд с терминала','Белград','07.12, 14:15'],['Граница Батровци — Баяково','Пройдена','07.12, 19:30'],['В пути, Словения','Марибор','08.12, 11:05'],['Граница ЕС, таможенная очистка','Шпильфельд','—'],['Доставлено','Мюнхен','ожид. 09.12, 16:00']],cur:3},
-'TR-118027':{from:'Салоники',to:'Нови-Сад',via:['Салоники','София','Белград','Нови-Сад'],cargo:'Фрукты, рефрижератор +4 °C, 20 т',truck:'Реф · NS 000-TR',p:100,ev:[['Груз принят','Салоники','05.12, 06:00'],['Граница Евзони — Богородица','Пройдена','05.12, 10:20'],['Граница Прешево','Пройдена','05.12, 18:45'],['Доставлено','Нови-Сад','06.12, 08:30']],cur:4},
-'TR-330904':{from:'Стамбул',to:'Белград',via:['Стамбул','София','Белград'],cargo:'Текстиль, сборный груз, 4 паллеты',truck:'Сборный рейс №48',p:18,ev:[['Груз принят на консолидацию','Стамбул','08.12, 15:00'],['Выезд из Стамбула','Стамбул','ожид. 09.12'],['Граница Капитан Андреево','—','—'],['Таможня, терминал Белград','—','—'],['Доставлено','Белград','ожид. 12.12']],cur:1}};
-function show(n){n=n.trim().toUpperCase();$('tn').value=n;const d=DB[n];$('nf').style.display=d?'none':'block';$('res').style.display=d?'grid':'none';if(!d)return;
- history.replaceState(0,'','?n='+n);const done=d.cur>=d.ev.length;
- $('rl').innerHTML=`<span class="mono" style="color:var(--mut)">Отправление ${n}</span><h2 style="font-size:36px;margin:8px 0 14px">${d.from} → ${d.to}</h2><span class="st${done?' done':''}">${done?'Доставлено':d.cur===1?'Ожидает отправки':'В пути'}</span>
- <div class="bar"><i style="width:0" id="pb"></i></div><span class="mono" style="color:var(--mut)">${d.p}% маршрута</span>
- <p style="margin-top:18px;font-size:15px"><b>Груз:</b> ${d.cargo}<br><b>Транспорт:</b> ${d.truck}</p>
- <ul class="tl">${d.ev.map((e,i)=>`<li class="${i<d.cur?'d':i===d.cur?'c':'f'}"><b>${e[0]}</b><span>${e[1]} · ${e[2]}</span></li>`).join('')}</ul>`;
- const L=[];for(let i=1;i<d.via.length;i++)L.push([d.via[i-1],d.via[i]]);$('tr').innerHTML=mapSVG(L,1);
- const svg=$('tr').querySelector('svg');const paths=L.map((_,i)=>svg.querySelector('#rt'+i));const tot=paths.reduce((s,p)=>s+p.getTotalLength(),0);let at=tot*d.p/100,pt;
- for(const p of paths){const l=p.getTotalLength();if(at<=l){pt=p.getPointAtLength(at);break}at-=l}if(!pt){const p=paths[paths.length-1];pt=p.getPointAtLength(p.getTotalLength())}
- svg.insertAdjacentHTML('beforeend',`<g class="truck"><circle cx="${pt.x}" cy="${pt.y}" r="14" fill="#FF5A1F" opacity=".3"/><circle cx="${pt.x}" cy="${pt.y}" r="7" fill="#FF5A1F" stroke="#fff" stroke-width="2"/></g>`);
- requestAnimationFrame(()=>$('pb').style.width=d.p+'%')}
-$('tf').onsubmit=e=>{e.preventDefault();show($('tn').value)};document.querySelector('.ex').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.n)};
-const q=new URLSearchParams(location.search).get('n');if(q)show(q);reveal();
-</script>
-</body></html>
+</body>
+</html>
