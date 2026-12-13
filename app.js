@@ -19,11 +19,11 @@ function flap(el,txt,dur=.7){
 
 /* ---------- оболочка ---------- */
 document.body.insertAdjacentHTML('afterbegin',`<div class="hdw" id="hdw"><div class="w hd"><a class="logo" href="index.html"><i></i>ТРАНЗИТ</a>
-<nav id="nv">${PG.map(([h,t])=>`<a href="${h}" class="${h===here?'on':''}">${t}</a>`).join('')}</nav><span class="phn"><b>●</b> 24/7 · +381 11 000 00 00</span><a class="btn" href="index.html#calc">Рассчитать перевозку</a><button class="burger" id="bg" aria-label="Меню" aria-expanded="false"><i></i><i></i></button></div></div>
-<div class="mnu" id="mnu"><nav>${PG.map(([h,t],i)=>`<a href="${h}"><span>${t}</span><small>0${i+1}</small></a>`).join('')}</nav><p class="mono">Диспетчерская 24/7<br>+381 11 000 00 00</p></div>`);
-document.body.insertAdjacentHTML('beforeend',`<footer class="ft"><div class="w"><div class="ft-g"><div><a class="logo" href="index.html" style="color:#fff;margin-bottom:16px"><i></i>ТРАНЗИТ</a><p style="max-width:340px">Автомобильные, мультимодальные и складские услуги. Белград · Нови-Сад · Бар · Салоники.</p></div>
+<nav id="nv">${PG.map(([h,t])=>`<a href="${h}" class="${h===here?'on':''}">${t}</a>`).join('')}</nav><span class="phn"><b>●</b> 24/7 · +382 20 000 000</span><a class="btn" href="index.html#calc">Рассчитать перевозку</a><button class="burger" id="bg" aria-label="Меню" aria-expanded="false"><i></i><i></i></button></div></div>
+<div class="mnu" id="mnu"><nav>${PG.map(([h,t],i)=>`<a href="${h}"><span>${t}</span><small>0${i+1}</small></a>`).join('')}</nav><p class="mono">Диспетчерская 24/7<br>+382 20 000 000</p></div>`);
+document.body.insertAdjacentHTML('beforeend',`<footer class="ft"><div class="w"><div class="ft-g"><div><a class="logo" href="index.html" style="color:#fff;margin-bottom:16px"><i></i>ТРАНЗИТ</a><p style="max-width:340px">Автомобильные, мультимодальные и складские услуги. Подгорица · Никшич · Бар · Салоники.</p></div>
 <div><b>Компания</b>${PG.map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}</div><div><b>Услуги</b><a href="services.html#ftl">FTL</a><a href="services.html#ltl">Сборные грузы</a><a href="services.html#ware">Склад</a><a href="services.html#cust">Таможня</a></div>
-<div><b>Диспетчерская</b><p>+381 11 000 00 00</p><p>dispatch@tranzit.example</p><p>Белград, Нови Београд, Аутопут 00</p></div></div>
+<div><b>Диспетчерская</b><p>+382 20 000 000</p><p>dispatch@tranzit.example</p><p>Подгорица, Цетиньский пут 00</p></div></div>
 <a class="ft-big" href="#top" aria-label="Наверх">${[...'ТРАНЗИТ'].map(c=>`<span>${c}</span>`).join('')}</a>
 <div class="ft-d"><span>© 2026 ООО «Транзит Логистик»</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></div></footer>`);
 
@@ -51,7 +51,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
 addEventListener('pageshow',e=>{if(e.persisted){gsap.set(pt,{xPercent:100});pt.classList.add('off')}});
 
 /* ---------- данные карты ---------- */
-const CITY={'Белград':[300,250],'Нови-Сад':[290,205],'Бар':[245,355],'Салоники':[365,410],'Будапешт':[275,130],'Вена':[215,95],'Мюнхен':[135,105],'Милан':[90,190],'Стамбул':[480,380],'София':[375,315],'Загреб':[200,180]};
+const CITY={'Подгорица':[258,330],'Никшич':[240,312],'Бар':[245,355],'Салоники':[365,410],'Будапешт':[275,130],'Вена':[215,95],'Мюнхен':[135,105],'Милан':[90,190],'Стамбул':[480,380],'София':[375,315],'Загреб':[200,180]};
 const grid=(w,h,s)=>`<g class="grid">${[...Array(Math.ceil(w/s)+1)].map((_,i)=>`<line x1="${i*s}" y1="0" x2="${i*s}" y2="${h}"/>`).join('')}${[...Array(Math.ceil(h/s)+1)].map((_,i)=>`<line x1="0" y1="${i*s}" x2="${w}" y2="${i*s}"/>`).join('')}</g>`;
 /* сглаженная кривая через точки (Catmull-Rom → Безье), по сегментам */
 function curve(P){const seg=[];for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];
@@ -66,20 +66,20 @@ const TRUCK='<g class="tk"><circle class="glow" r="22"/><rect x="-16" y="-7" wid
 if(PAGE==='home'){
   /* табло отправлений */
   const ST=[['В ПУТИ','s'],['ГРАНИЦА','y'],['ТАМОЖНЯ','y'],['ПОГРУЗКА','w'],['ДОСТАВЛЕН','s'],['НА СКЛАДЕ','w']];
-  const ROWS=[['TR-204518','БЕЛГРАД→МЮНХЕН',0],['TR-118027','САЛОНИКИ→НОВИ-САД',4],['TR-330904','СТАМБУЛ→БЕЛГРАД',3],['TR-412260','НОВИ-САД→ВЕНА',1],['TR-509114','БАР→БУДАПЕШТ',0],['TR-277301','БЕЛГРАД→МИЛАН',2],['TR-603318','СОФИЯ→ЗАГРЕБ',5]];
+  const ROWS=[['TR-204518','ПОДГОРИЦА→МЮНХЕН',0],['TR-118027','САЛОНИКИ→НИКШИЧ',4],['TR-330904','СТАМБУЛ→ПОДГОРИЦА',3],['TR-412260','НИКШИЧ→ВЕНА',1],['TR-509114','БАР→БУДАПЕШТ',0],['TR-277301','ПОДГОРИЦА→МИЛАН',2],['TR-603318','СОФИЯ→ЗАГРЕБ',5]];
   $('#bdr').innerHTML=ROWS.map(([n,r,s])=>`<div class="bd-row"><span class="n">${n}</span><span class="r">${r}</span><span class="s ${ST[s][1]}">${ST[s][0]}</span></div>`).join('');
   const rows=$$('.bd-row');
-  const clk=$('#clk');const tick=()=>clk.textContent='BEOGRAD '+new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Belgrade',hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,15000);
+  const clk=$('#clk');const tick=()=>clk.textContent='PODGORICA '+new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Podgorica',hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,15000);
   if(!reduce)setInterval(()=>{const r=rows[Math.random()*rows.length|0],s=$('.s',r);let k;do{k=Math.random()*ST.length|0}while(ST[k][0]===s.textContent);
     s.className='s '+ST[k][1];flap(s,ST[k][0],.6)},2400);
   $('#trk').addEventListener('submit',e=>{e.preventDefault();const v=$('#tc').value.trim()||'TR-204518';const a=document.createElement('a');a.href='tracking.html?n='+encodeURIComponent(v);document.body.append(a);a.click();a.remove()});
 
   /* калькулятор */
-  const KM={'Вена':610,'Мюнхен':1010,'Милан':1180,'Стамбул':950,'Салоники':620,'Бар':540,'Будапешт':380,'София':390,'Загреб':390,'Нови-Сад':95,'Белград':0};
-  const C=Object.keys(KM);$('#cf').innerHTML=C.map(c=>`<option ${c==='Белград'?'selected':''}>${c}</option>`).join('');$('#ct').innerHTML=C.map(c=>`<option ${c==='Мюнхен'?'selected':''}>${c}</option>`).join('');
+  const KM={'Вена':1000,'Мюнхен':1300,'Милан':1250,'Стамбул':1150,'Салоники':640,'Бар':55,'Будапешт':820,'София':560,'Загреб':700,'Никшич':55,'Подгорица':0};
+  const C=Object.keys(KM);$('#cf').innerHTML=C.map(c=>`<option ${c==='Подгорица'?'selected':''}>${c}</option>`).join('');$('#ct').innerHTML=C.map(c=>`<option ${c==='Мюнхен'?'selected':''}>${c}</option>`).join('');
   let mode='ftl';const cp={v:0};
-  function calc(){const a=$('#cf').value,b=$('#ct').value;const d=a===b?0:(a==='Белград'||b==='Белград')?KM[a]+KM[b]:Math.round((KM[a]+KM[b])*.85);
-    const w=Math.max(+$('#cw').value||0,50),k=+$('#cg').value,eu=!['Белград','Нови-Сад','Бар'].includes(b)||!['Белград','Нови-Сад','Бар'].includes(a);
+  function calc(){const a=$('#cf').value,b=$('#ct').value;const d=a===b?0:(a==='Подгорица'||b==='Подгорица')?KM[a]+KM[b]:Math.round((KM[a]+KM[b])*.85);
+    const w=Math.max(+$('#cw').value||0,50),k=+$('#cg').value,eu=!['Подгорица','Никшич','Бар'].includes(b)||!['Подгорица','Никшич','Бар'].includes(a);
     const p=mode==='ftl'?d*1.45*k+180:Math.max(d*w/1000*.38*k+60,90);const cu=$('#cc').checked&&eu?(mode==='ftl'?150:70):0;
     if(d)gsap.to(cp,{v:p+cu,duration:reduce?0:.8,ease:'power3.out',overwrite:true,onUpdate:()=>$('#cp').textContent='€ '+fmt(cp.v)});else{cp.v=0;$('#cp').textContent='—'}
     $('#cd').textContent=d+' км';const dd=Math.ceil(d/650);$('#cdt').textContent=d?(mode==='ftl'?dd+'–'+(dd+1):(dd+2)+'–'+(dd+4))+' дн.':'—';$('#ccu').textContent=cu?'€ '+cu:'не требуется';
@@ -96,9 +96,9 @@ if(PAGE==='home'){
   /* сцена маршрута: строим карту */
   const svg=$('#rmap');
   const RP=[[960,590],[800,530],[560,450],[500,350],[470,300],[190,210]];
-  const CPN=[['БЕЛГРАД',0],['БАТРОВЦИ',1],['ЗАГРЕБ',0],['МАРИБОР',0],['ШПИЛЬФЕЛЬД',1],['МЮНХЕН',0]];
+  const CPN=[['ПОДГОРИЦА',0],['ШЧЕПАН-ПОЛЕ',1],['ЗАГРЕБ',0],['МАРИБОР',0],['ШПИЛЬФЕЛЬД',1],['МЮНХЕН',0]];
   const {d,seg}=curve(RP);const SL=segLen(RP,seg);const CUM=SL.reduce((a,l)=>(a.push(a[a.length-1]+l),a),[0]);
-  const CTX=[['ВЕНА',560,170],['БУДАПЕШТ',780,250],['НОВИ-САД',900,500],['МИЛАН',110,520],['ЛЮБЛЯНА',400,370],['ЗАЛЬЦБУРГ',330,190],['САРАЕВО',780,700],['ГРАЦ',500,250]];
+  const CTX=[['ВЕНА',560,170],['БУДАПЕШТ',780,250],['СКОПЬЕ',900,500],['МИЛАН',110,520],['ЛЮБЛЯНА',400,370],['ЗАЛЬЦБУРГ',330,190],['САРАЕВО',780,700],['ГРАЦ',500,250]];
   svg.innerHTML=`<rect x="-2000" y="-2000" width="5200" height="4800" fill="#0F1215"/>${grid(1200,800,50)}
   <path class="sea" d="M0 560 C120 600 220 590 300 640 C380 690 470 700 560 800 L0 800Z"/>
   <path class="riv" d="M-40 140 C120 150 190 130 300 160 S480 180 560 170 S720 210 780 250 S860 420 880 480 S940 570 980 590 S1120 620 1240 640"/>
@@ -142,9 +142,9 @@ if(PAGE==='services'){
 }
 
 /* ---------- ОТСЛЕЖИВАНИЕ ---------- */
-const DB={'TR-204518':{from:'Белград',to:'Мюнхен',via:['Белград','Загреб','Мюнхен'],cargo:'Сантехника, 18 паллет, 11,4 т',truck:'Тент · BG 000-TR',p:62,ev:[['Груз принят на складе','Белград','07.12, 09:40'],['Выезд с терминала','Белград','07.12, 14:15'],['Граница Батровци — Баяково','Пройдена','07.12, 19:30'],['В пути, Словения','Марибор','08.12, 11:05'],['Граница ЕС, таможенная очистка','Шпильфельд','—'],['Доставлено','Мюнхен','ожид. 09.12, 16:00']],cur:3},
-'TR-118027':{from:'Салоники',to:'Нови-Сад',via:['Салоники','София','Белград','Нови-Сад'],cargo:'Фрукты, рефрижератор +4 °C, 20 т',truck:'Реф · NS 000-TR',p:100,ev:[['Груз принят','Салоники','05.12, 06:00'],['Граница Евзони — Богородица','Пройдена','05.12, 10:20'],['Граница Прешево','Пройдена','05.12, 18:45'],['Доставлено','Нови-Сад','06.12, 08:30']],cur:4},
-'TR-330904':{from:'Стамбул',to:'Белград',via:['Стамбул','София','Белград'],cargo:'Текстиль, сборный груз, 4 паллеты',truck:'Сборный рейс №48',p:18,ev:[['Груз принят на консолидацию','Стамбул','08.12, 15:00'],['Выезд из Стамбула','Стамбул','ожид. 09.12'],['Граница Капитан Андреево','—','—'],['Таможня, терминал Белград','—','—'],['Доставлено','Белград','ожид. 12.12']],cur:1}};
+const DB={'TR-204518':{from:'Подгорица',to:'Мюнхен',via:['Подгорица','Загреб','Мюнхен'],cargo:'Сантехника, 18 паллет, 11,4 т',truck:'Тент · PG 000-TR',p:62,ev:[['Груз принят на складе','Подгорица','07.12, 09:40'],['Выезд с терминала','Подгорица','07.12, 14:15'],['Граница Шчепан-Поле — Градишка','Пройдена','07.12, 19:30'],['В пути, Словения','Марибор','08.12, 11:05'],['Граница ЕС, таможенная очистка','Шпильфельд','—'],['Доставлено','Мюнхен','ожид. 09.12, 16:00']],cur:3},
+'TR-118027':{from:'Салоники',to:'Никшич',via:['Салоники','София','Подгорица','Никшич'],cargo:'Фрукты, рефрижератор +4 °C, 20 т',truck:'Реф · NK 000-TR',p:100,ev:[['Груз принят','Салоники','05.12, 06:00'],['Граница Евзони — Богородица','Пройдена','05.12, 10:20'],['Граница Божай','Пройдена','05.12, 18:45'],['Доставлено','Никшич','06.12, 08:30']],cur:4},
+'TR-330904':{from:'Стамбул',to:'Подгорица',via:['Стамбул','София','Подгорица'],cargo:'Текстиль, сборный груз, 4 паллеты',truck:'Сборный рейс №48',p:18,ev:[['Груз принят на консолидацию','Стамбул','08.12, 15:00'],['Выезд из Стамбула','Стамбул','ожид. 09.12'],['Граница Капитан Андреево','—','—'],['Таможня, терминал Подгорица','—','—'],['Доставлено','Подгорица','ожид. 12.12']],cur:1}};
 if(PAGE==='tracking'){
   function show(n){n=n.trim().toUpperCase();$('#tn').value=n;const d=DB[n];$('#nf').hidden=!!d;$('#res').hidden=!d;
     if(!d){if(!reduce)gsap.fromTo('#nf',{x:-10},{x:0,duration:.5,ease:'elastic.out(1,.3)'});return}
@@ -210,7 +210,7 @@ Kit.stop();
 const tl=gsap.timeline();
 if(HOME){ptt.textContent='';gsap.set('#ptl',{scaleX:0});gsap.set('#ptd',{left:0});
   tl.add(()=>flap(ptt,'ТРАНЗИТ',1),.1).to('#ptl',{scaleX:1,duration:1.5,ease:'power2.inOut'},.1).to('#ptd',{left:'100%',duration:1.5,ease:'power2.inOut'},.1)
-    .add(()=>{ptk.textContent='БЕЛГРАД → ЕВРОПА · ВЫЕЗД'},1.2).to({},{duration:.2})}
+    .add(()=>{ptk.textContent='ПОДГОРИЦА → ЕВРОПА · ВЫЕЗД'},1.2).to({},{duration:.2})}
 else{ptt.textContent=pname(here);ptk.textContent='ТРАНЗИТ · ПРИБЫТИЕ';gsap.set('#ptl',{scaleX:.4});gsap.set('#ptd',{left:'40%'});
   tl.to('#ptl',{scaleX:1,duration:.45,ease:'power2.out'}).to('#ptd',{left:'100%',duration:.45,ease:'power2.out'},0)}
 tl.to(pt,{xPercent:100,duration:.8,ease:'expo.inOut'})
@@ -236,7 +236,7 @@ const KMS=[0,110,390,500,520,1010];
 const K=[[.12,D[0],0],[.22,D[1],2],[.30,D[1],3.5],[.46,D[2],8],[.56,D[3],10.5],[.60,D[4],11],[.68,D[4],13],[.88,D[5],22]];
 const at=p=>{if(p<=K[0][0])return[K[0][1],K[0][2]];for(let i=1;i<K.length;i++)if(p<=K[i][0]){const t=(p-K[i-1][0])/(K[i][0]-K[i-1][0]);return[lerp(K[i-1][1],K[i][1],t),lerp(K[i-1][2],K[i][2],t)]}return[K[K.length-1][1],K[K.length-1][2]]};
 const kmAt=dd=>{for(let i=1;i<D.length;i++)if(dd<=D[i]+.01)return lerp(KMS[i-1],KMS[i],(dd-D[i-1])/(D[i]-D[i-1]||1));return 1010};
-const STS=[[.12,'ПОГРУЗКА · БЕЛГРАД'],[.22,'В ПУТИ · E70 → БАТРОВЦИ'],[.30,'ГРАНИЦА RS/HR · ОФОРМЛЕНИЕ'],[.46,'В ПУТИ · A3 → ЗАГРЕБ'],[.56,'В ПУТИ · A2 → МАРИБОР'],[.60,'В ПУТИ → ШПИЛЬФЕЛЬД'],[.68,'ГРАНИЦА ЕС · ТАМОЖНЯ T1'],[.88,'В ПУТИ · A9 → МЮНХЕН'],[1.01,'ДОСТАВЛЕНО · МЮНХЕН']];
+const STS=[[.12,'ПОГРУЗКА · ПОДГОРИЦА'],[.22,'В ПУТИ · E762 → ШЧЕПАН-ПОЛЕ'],[.30,'ГРАНИЦА RS/HR · ОФОРМЛЕНИЕ'],[.46,'В ПУТИ · A3 → ЗАГРЕБ'],[.56,'В ПУТИ · A2 → МАРИБОР'],[.60,'В ПУТИ → ШПИЛЬФЕЛЬД'],[.68,'ГРАНИЦА ЕС · ТАМОЖНЯ T1'],[.88,'В ПУТИ · A9 → МЮНХЕН'],[1.01,'ДОСТАВЛЕНО · МЮНХЕН']];
 let stNow='',stampOn=false;
 const hkm=$('#hkm'),hh=$('#hh'),hsEl=$('#hs'),pin=$('#rtp');
 function cams(){const w=pin.clientWidth,h=pin.clientHeight,a=w/h,mob=a<1;
