@@ -91,7 +91,7 @@ if(PAGE==='home'){
   /* точка-грузовик бежит по маршруту калькулятора */
   const crt=$('.c-rt'),cpath=$('.c-rt path'),csvg=$('.c-rt svg'),CL=cpath.getTotalLength(),ctr=$('#ctr');
   const placeT=t=>{const p=cpath.getPointAtLength(t*CL),r=csvg.getBoundingClientRect(),c=crt.getBoundingClientRect();gsap.set(ctr,{x:r.left-c.left+p.x/300*r.width,y:r.top-c.top+p.y/40*r.height})};
-  if(reduce)placeT(.5);else{const o={t:0};gsap.to(o,{t:1,duration:2.6,repeat:-1,ease:'power1.inOut',onUpdate:()=>placeT(o.t)})}
+  if(reduce)placeT(.5);else{const o={t:0},tw=gsap.to(o,{t:1,duration:2.6,repeat:-1,ease:'power1.inOut',onUpdate:()=>placeT(o.t)});new IntersectionObserver(e=>e[0].isIntersecting?tw.resume():tw.pause()).observe(crt)}
 
   /* сцена маршрута: строим карту */
   const svg=$('#rmap');
@@ -224,7 +224,7 @@ function intro(){const t=gsap.timeline();
 }
 
 Kit.ready(()=>{
-gsap.to('.hbg',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+if($('.hbg'))gsap.to('.hbg',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
 if(HOME){
 /* ---------- СИГНАТУРА: грузовик по маршруту, камера следует ---------- */
