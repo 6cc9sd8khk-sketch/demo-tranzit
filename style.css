@@ -105,8 +105,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rmap .cp .bx{fill:none;stroke:#FFC233;stroke-width:1.5;stroke-dasharray:3 3}
 .rmap .ghost{fill:none;stroke:#2C3137;stroke-width:3;stroke-dasharray:2 8;stroke-linecap:round}
 .rmap .done{fill:none;stroke:var(--or);stroke-width:4;stroke-linecap:round}
-.rmap .tk rect{fill:var(--or)}.rmap .tk path{fill:#fff}
-.rmap .tk .glow{fill:var(--or);opacity:.25}
 .hud{position:absolute;left:var(--pad);bottom:clamp(20px,4vw,50px);width:min(420px,calc(100% - 2*var(--pad)));background:rgba(15,18,21,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--dl);padding:22px 24px}
 .hud-k{color:var(--or)}
 .hud-h{font:800 clamp(26px,2.6vw,38px)/1.05 var(--slab);margin:10px 0 18px;letter-spacing:-.02em}
