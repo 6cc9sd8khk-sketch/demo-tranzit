@@ -1,71 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Отследить груз — Транзит Логистик</title>
-<meta name="description" content="Где ваш груз: номер накладной, штампы границ и GPS в реальном времени.">
-<meta name="theme-color" content="#fcfcfa">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%222%22 y=%222%22 width=%2228%22 height=%2228%22 fill=%22none%22 stroke=%22%23c4122f%22 stroke-width=%223%22/%3E%3Cpath d=%22M9 10h14M16 10v14%22 stroke=%22%23141519%22 stroke-width=%224%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..1000&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<meta name="description" content="Отслеживание отправления по номеру: маршрут на карте, статус и история событий. Обновление каждые 15 минут.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2316191D%22/%3E%3Crect x=%228%22 y=%228%22 width=%2216%22 height=%2216%22 fill=%22%23FF5A1F%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-page="tracking">
-<a class="skip" href="#main">К содержанию</a>
-<header class="hd">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Транзит Логистик — на главную"><b>ТРАНЗИТ</b><span>логистик</span></a>
-    <nav class="nav" id="nav" aria-label="Разделы"><a href="services.html">Услуги</a><a href="tracking.html" aria-current="page">Отследить груз</a><a href="company.html">О компании</a><a href="index.html#rate">Ставка</a></nav>
-    <a class="hd-ph" href="tel:+38220000000">Диспетчерская 24/7: +382 20 000 000</a>
-    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i></button>
-  </div>
-</header>
+<div class="pt" id="pt" aria-hidden="true"><div class="pt-in"><p class="pt-k mono" id="ptk">ТРАНЗИТ · ПОДГОРИЦА</p><p class="pt-t" id="ptt">ТРАНЗИТ</p><div class="pt-r"><i id="ptl"></i><b id="ptd"></b></div></div></div>
+<div class="k-bar"></div><div class="k-grain"></div>
+<main id="top">
+<section class="ph"><div class="w"><p class="crumbs mono hu"><a href="index.html">Главная</a><i>/</i>Отследить груз</p><h1 class="ph-t" id="pht">Где мой груз?</h1><p class="ph-p hu">Введите номер отправления из договора или SMS. Данные обновляются каждые 15 минут по GPS.</p></div></section>
+<section class="w trk-w">
+  <form class="trk big hu" id="tf"><span class="mono">№</span><input id="tn" placeholder="TR-000000" aria-label="Номер отправления" autocomplete="off"><button class="btn" data-mag>Найти <i>→</i></button></form>
+  <p class="ex hu mono">Демо-номера:<button type="button" data-n="TR-204518">TR-204518</button><button type="button" data-n="TR-118027">TR-118027</button><button type="button" data-n="TR-330904">TR-330904</button></p>
+  <div class="nf" id="nf" hidden><b>Отправление не найдено.</b> Проверьте номер или позвоните в диспетчерскую: +382 20 000 000.</div>
+  <div class="res" id="res" hidden><div class="res-l" id="rl"></div><div class="res-r" id="tr"></div></div>
+</section>
 
-<main id="main">
-<section class="ph-h">
-  <div class="wrap">
-    <p class="crumbs"><a href="index.html">Главная</a> / Отследить груз</p>
-    <h1 class="big-t">Где ваш груз?</h1>
-    <p class="lead">Номер накладной — в договоре и в SMS. Каждая граница появляется здесь штампом в ту же минуту, когда её проходит машина.</p>
-    <form class="tr-f" id="trF" role="search"><label class="sr" for="tn">Номер накладной</label><input class="inp" id="tn" placeholder="TR-204518" autocomplete="off"><button class="btn" type="submit">Найти</button></form>
-    <p class="demo" style="margin-top:10px">Демо-номера: <button type="button" data-n="TR-204518">TR-204518</button><button type="button" data-n="TR-118027">TR-118027</button><button type="button" data-n="TR-330904">TR-330904</button></p>
-    <p class="nf" id="nf" hidden role="alert">Такой накладной нет. Проверьте номер — он начинается с TR — или позвоните в диспетчерскую: +382 20 000 000, круглосуточно.</p>
-  </div>
-</section>
-<section class="sec" style="padding-top:10px">
-  <div class="wrap tr-res" id="res" hidden>
-    <div class="cmr">
-      <div class="bx b-a"><span class="lb"><b>№</b>Накладная <i>/ Consignment note</i></span><p class="fv" style="font-size:22px" id="rN"></p><span class="stt" id="rS"></span></div>
-      <div class="bx b-b2"><span class="lb"><b>4 → 3</b>Маршрут <i>/ Route</i></span><p class="fv" style="font-size:22px" id="rR"></p></div>
-      <div class="bx b-c"><span class="lb"><b>—</b>Срок доставки <i>/ ETA</i></span><p class="fv" style="font-size:22px" id="rE"></p></div>
-      <div class="bx b-d2"><span class="lb"><b>9, 11</b>Груз <i>/ Goods</i></span><p class="fv" id="rC"></p><span class="lb" style="margin-top:6px"><b>16</b>Машина <i>/ Vehicle</i></span><p class="fv" id="rT"></p></div>
-      <div class="bx b-e2"><span class="lb"><b>GPS</b>Сейчас <i>/ Now</i></span><p class="fv" id="rNow"></p><div class="bar"><i id="rB"></i></div><p class="demo">Пройдено <b id="rP"></b> маршрута</p></div>
-    </div>
-    <div class="tr-grid">
-      <ol class="ev" id="ev" aria-label="События рейса"></ol>
-      <div class="tr-sheet" aria-label="Оборот накладной со штампами">
-        <div class="sheet-h"><span><b>Оборот</b> / Rückseite — отметки таможни и пограничных служб</span></div>
-        <div class="rules"></div>
-        <div id="trS"></div>
-        <div class="sheet-f" style="height:20%"><div><span class="lb"><b>21</b>Составлена в</span><p class="fv" style="font-size:15px">Транзит Логистик</p></div><div><span class="lb"><b>24</b>Груз получен <i>/ Gut empfangen</i></span><p class="rcv on" id="trRcv"></p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer class="ft">
-  <div class="wrap">
-    <div class="cmr">
-      <div class="bx"><span class="lb"><b>21</b>Составлена в <i>/ Established in</i></span><p class="fv">Подгорица, 2009<br>Склад и офис: Цетиньски пут, 12 000 м²<br>Офис в Салониках с 2021</p></div>
-      <div class="bx"><span class="lb"><b>22</b>Связь <i>/ Contact</i></span><p class="fv">Диспетчерская 24/7: <a href="tel:+38220000000">+382 20 000 000</a><br><a href="mailto:office@tranzit.example">office@tranzit.example</a><br><a href="services.html">Услуги</a>, <a href="tracking.html">отследить груз</a>, <a href="company.html">о компании</a></p></div>
-      <div class="bx"><span class="lb"><b>23</b>Подпись и печать перевозчика <i>/ Carrier</i></span><p class="fv">© 2026 ТРАНЗИТ ЛОГИСТИК<br>Демо-проект студии noise.<br>Компания вымышленная.</p><div class="ft-seal stamp" data-seal></div></div>
-    </div>
-    <p class="ft-note">Фото: WordPress Photo Directory и Wikimedia Commons, CC0. <a href="img/CREDITS.txt">Список</a></p>
-  </div>
-</footer>
-<script src="app.js?v=10"></script>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/kit.js?v=4"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
